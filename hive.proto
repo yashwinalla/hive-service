@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option go_package = "github.com/hivemindd/hive-service/pkg/hivegrpc";
+
+import "google/protobuf/timestamp.proto";
+
+package hive;
+
+service Hive {
+  rpc GetHive(GetHiveRequest) returns (HiveResponse) {}
+}
+
+message GetHiveRequest {
+  string documentID = 1;
+}
+
+message HiveResponse {
+  string documentID = 1;
+  string name = 2;
+  string description = 3;
+}

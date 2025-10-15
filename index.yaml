@@ -1,0 +1,67 @@
+openapi: "3.0.0"
+info:
+  version: 1.0.0
+  title: Hivemindd Hive API
+  description: API for managing hives in the Hivemindd system
+paths:
+  $ref: "./swagger/paths/index.yaml"
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Response:
+      $ref: "./swagger/components/common.yaml#/Response"
+    CreateHiveRequest:
+      $ref: "./swagger/components/hive.yaml#/CreateHiveRequest"
+    Hive:
+      $ref: "./swagger/components/hive.yaml#/Hive"
+    UpdateHiveRequest:
+      $ref: "./swagger/components/hive.yaml#/UpdateHiveRequest"
+    JoinHiveRequest:
+      $ref: "./swagger/components/hive.yaml#/JoinHiveRequest"
+    HiveShortResp:
+      $ref: "./swagger/components/hive.yaml#/HiveShortResp"
+    Honeycomb:
+      $ref: "./swagger/components/hive.yaml#/Honeycomb"
+    HiveDocId:
+      $ref: "./swagger/components/hive.yaml#/HiveDocId"
+    CreatePostRequest:
+      $ref: "./swagger/components/post.yaml#/CreatePostRequest"
+    GetPostResponse:
+      $ref: "./swagger/components/post.yaml#/GetPostResponse"
+    GetDraftResponse:
+      $ref: "./swagger/components/post.yaml#/GetDraftResponse"
+    UpdatePostRequest:
+      $ref: "./swagger/components/post.yaml#/UpdatePostRequest"
+    UpdateDraftRequest:
+      $ref: "./swagger/components/post.yaml#/UpdateDraftRequest"
+    ListPostsResponse:
+      $ref: "./swagger/components/post.yaml#/ListPostsResponse"
+    ListDraftsResponse:
+      $ref: "./swagger/components/post.yaml#/ListDraftsResponse"
+    HiveOptionalRule:
+      $ref: "./swagger/components/hive.yaml#/HiveOptionalRule"
+    SearchHivesResponse:
+      $ref: "./swagger/components/hive.yaml#/SearchHivesResponse"
+    CreateCommentRequest:
+      $ref: "./swagger/components/post.yaml#/CreateCommentRequest"
+    GetCommentsResponse:
+      $ref: "./swagger/components/post.yaml#/GetCommentsResponse"
+    Author:
+      $ref: "./swagger/components/author.yaml#/Author"
+    ReportRequest:
+      $ref: "./swagger/components/post.yaml#/ReportRequest"
+    GetSavedPostsResponse:
+      $ref: "./swagger/components/post.yaml#/GetSavedPostsResponse"
+    HiveHoneycombsRequest:
+      $ref: "./swagger/components/hive.yaml#/HiveHoneycombsRequest"
+    HiveHoneycombsResponse:
+      $ref: "./swagger/components/hive.yaml#/HiveHoneycombsResponse"
+    PostStatus:
+      $ref: "./swagger/components/post.yaml#/PostStatus"
+    PostType:
+      $ref: "./swagger/components/post.yaml#/PostType"

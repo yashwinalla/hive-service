@@ -1,0 +1,465 @@
+/service/api/hive/v1/post:
+  post:
+    operationId: CreatePost
+    security:
+      - BearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/post.yaml#/CreatePostRequest"
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+                $ref: "../components/common.yaml#/Response"
+/service/api/hive/v1/post/{documentID}:
+  get:
+    operationId: GetPost
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - type: object
+                  properties:
+                    data:
+                      $ref: "../components/post.yaml#/GetPostResponse"
+  delete:
+    operationId: DeletePost
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              $ref: "../components/common.yaml#/Response"
+  patch:
+    operationId: UpdatePost
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/post.yaml#/UpdatePostRequest"
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+/service/api/hive/v1/draft/{documentID}:
+  get:
+    operationId: GetDraft
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - type: object
+                  properties:
+                    data:
+                      $ref: "../components/post.yaml#/GetDraftResponse"              
+  patch:
+    operationId: UpdateDraft
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/post.yaml#/UpdateDraftRequest"
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              $ref: "../components/common.yaml#/Response"
+  delete:
+    operationId: DeleteDraft
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              $ref: "../components/common.yaml#/Response"
+/service/api/hive/v1/post/{documentID}/like:
+  post:
+    operationId: LikePost
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+                $ref: "../components/common.yaml#/Response"
+  delete:
+    operationId: UnlikePost
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+                $ref: "../components/common.yaml#/Response"
+/service/api/hive/v1/post/{documentID}/comment:
+  post:
+    operationId: CreateComment
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/post.yaml#/CreateCommentRequest"
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              $ref: "../components/common.yaml#/Response"
+  get:
+    operationId: GetComments
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 0
+          minimum: 0
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 10
+          minimum: 1
+          maximum: 100
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - type: object
+                  properties:
+                    data:
+                      $ref: "../components/post.yaml#/GetCommentsResponse"
+/service/api/hive/v1/post/{documentID}/share:
+  post:
+    operationId: SharePost
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              $ref: "../components/common.yaml#/Response"
+/service/api/hive/v1/{hiveID}/posts:
+  get:
+    operationId: GetPosts
+    parameters:
+      - name: hiveID
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: sortOrder
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [asc, desc]
+          default: desc
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 0
+          minimum: 0
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 10
+          minimum: 1
+          maximum: 100
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/post.yaml#/ListPostsResponse"
+/service/api/hive/v1/drafts:
+  get:
+    operationId: GetDrafts
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: hiveID
+        in: query
+        required: false
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/post.yaml#/ListDraftsResponse"
+/service/api/hive/v1/post/{documentID}/report:
+  post:
+    operationId: CreateReport
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema: 
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/post.yaml#/ReportRequest"
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              $ref: "../components/common.yaml#/Response"
+/service/api/hive/v1/post/{documentID}/hide:
+  post:
+    operationId: HidePost
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+                $ref: "../components/common.yaml#/Response"
+/service/api/hive/v1/post/trending:
+  get:
+    operationId: GetTrendingPosts
+    parameters:
+      - name: hiveID
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 3
+          maximum: 100          
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - type: object
+                  properties:
+                    data:
+                      $ref: "../components/post.yaml#/ListPostsResponse"
+/service/api/hive/v1/post/{documentID}/save:
+  post:
+    operationId: SavePost
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              $ref: "../components/common.yaml#/Response"
+/service/api/hive/v1/post/{documentID}/unsave:
+  delete:
+    operationId: UnsavePost
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: documentID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              $ref: "../components/common.yaml#/Response"
+/service/api/hive/v1/post/saved-posts:
+  get:
+    operationId: GetSavedPosts
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 0
+          minimum: 0
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 10
+          minimum: 1
+          maximum: 100
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: "../components/post.yaml#/GetSavedPostsResponse"
+/service/api/hive/v1/post/og-preview:
+  get:
+    operationId: GetPostOgPreview
+    parameters:
+      - name: documentID
+        in: query
+        required: false
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          text/html:
+            schema:
+              type: string

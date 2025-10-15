@@ -1,0 +1,299 @@
+/service/api/hive/v1/hive:
+  post:
+    operationId: CreateHive
+    security:
+      - BearerAuth: []
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            $ref: "../components/hive.yaml#/CreateHiveRequest"
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - properties:
+                    data:
+                      $ref: "../components/hive.yaml#/HiveDocId"
+                  type: object
+/service/api/hive/v1/hive/{hiveID}:
+  get:
+    operationId: GetHive
+    parameters:
+      - name: hiveID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - properties:
+                    data:
+                        $ref: "../components/hive.yaml#/Hive"
+                  type: object
+  delete:
+    operationId: DeleteHive
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: hiveID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+  patch:
+    operationId: UpdateHive
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: hiveID
+        in: path
+        required: true
+        schema:
+          type: string
+    requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "../components/hive.yaml#/UpdateHiveRequest"
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - properties:
+                    data:
+                        $ref: "../components/hive.yaml#/Hive"
+                  type: object
+/service/api/hive/v1/join-hive:
+  post:
+    operationId: JoinHive
+    security:
+      - BearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/hive.yaml#/JoinHiveRequest"
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+/service/api/hive/v1/leave-hive/{hiveID}:
+  delete:
+    operationId: LeaveHive
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: hiveID
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "../components/common.yaml#/Response"
+/service/api/hive/v1/hives/following:
+  get:
+    operationId: GetHivesFollowing
+    security:
+      - BearerAuth: []
+    parameters:
+        - name: limit
+          in: query
+          description: limit array of responses
+          required: true
+          style: form
+          min: 0
+          max: 50
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          description: offset array of responses
+          required: true
+          style: form
+          min: 0
+          schema:
+            type: integer
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - properties:
+                    data:
+                        type: array
+                        items:
+                          $ref: "../components/hive.yaml#/HiveShortResp"
+              type: object
+/service/api/hive/v1/hives/new:
+  get:
+    operationId: GetNewHives
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - properties:
+                    data:
+                        type: array
+                        items:
+                          $ref: "../components/hive.yaml#/HiveShortResp"
+/service/api/hive/v1/hive-optional-rules:
+  get:
+    operationId: GetHiveOptionalRules
+    security:
+      - BearerAuth: []
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - properties:
+                    data:
+                        type: array
+                        items:
+                          $ref: "../components/hive.yaml#/HiveOptionalRule"
+              type: object
+/service/api/hive/v1/search-honeycombs:
+  get:
+    operationId: SearchHoneycombs
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 3
+      - name: limit
+        in: query
+        description: limit array of responses
+        required: true
+        style: form
+        min: 0
+        max: 50
+        schema:
+          type: integer
+      - name: offset
+        in: query
+        description: offset array of responses
+        required: true
+        style: form
+        min: 0
+        schema:
+          type: integer
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - properties:
+                    data:
+                        type: array
+                        items:
+                          type: string
+              type: object
+/service/api/hive/v1/search-hives:
+  get:
+    operationId: SearchHives
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 3
+      - name: offset
+        in: query
+        required: true
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: limit
+        in: query
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                  type: object
+                - properties:
+                    data:
+                          $ref: "../components/hive.yaml#/SearchHivesResponse"
+/service/api/hive/v1/honeycombs:
+  post:
+    operationId: GetHiveHoneycombs
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: hiveID
+        in: query
+        required: false
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/hive.yaml#/HiveHoneycombsRequest"
+    responses:
+      "200":
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/common.yaml#/Response"
+                - type: object
+                  properties:
+                    data:
+                      $ref: "../components/hive.yaml#/HiveHoneycombsResponse"

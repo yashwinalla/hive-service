@@ -1,0 +1,1432 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: Hivemindd Hive API
+  description: API for managing hives in the Hivemindd system
+paths:
+  /service/api/hive/v1/hive:
+    post:
+      operationId: CreateHive
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateHiveRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        $ref: '#/components/schemas/HiveDocId'
+                    type: object
+  '/service/api/hive/v1/hive/{hiveID}':
+    get:
+      operationId: GetHive
+      parameters:
+        - name: hiveID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        $ref: '#/components/schemas/Hive'
+                    type: object
+    delete:
+      operationId: DeleteHive
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: hiveID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+    patch:
+      operationId: UpdateHive
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: hiveID
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UpdateHiveRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        $ref: '#/components/schemas/Hive'
+                    type: object
+  /service/api/hive/v1/join-hive:
+    post:
+      operationId: JoinHive
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JoinHiveRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+  '/service/api/hive/v1/leave-hive/{hiveID}':
+    delete:
+      operationId: LeaveHive
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: hiveID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+  /service/api/hive/v1/hives/following:
+    get:
+      operationId: GetHivesFollowing
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: limit
+          in: query
+          description: limit array of responses
+          required: true
+          style: form
+          min: 0
+          max: 50
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          description: offset array of responses
+          required: true
+          style: form
+          min: 0
+          schema:
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/HiveShortResp'
+                type: object
+  /service/api/hive/v1/hives/new:
+    get:
+      operationId: GetNewHives
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/HiveShortResp'
+  /service/api/hive/v1/hive-optional-rules:
+    get:
+      operationId: GetHiveOptionalRules
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/HiveOptionalRule'
+                type: object
+  /service/api/hive/v1/search-honeycombs:
+    get:
+      operationId: SearchHoneycombs
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+            minLength: 3
+        - name: limit
+          in: query
+          description: limit array of responses
+          required: true
+          style: form
+          min: 0
+          max: 50
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          description: offset array of responses
+          required: true
+          style: form
+          min: 0
+          schema:
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          type: string
+                type: object
+  /service/api/hive/v1/search-hives:
+    get:
+      operationId: SearchHives
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+            minLength: 3
+        - name: offset
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: limit
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                    type: object
+                  - properties:
+                      data:
+                        $ref: '#/components/schemas/SearchHivesResponse'
+  /service/api/hive/v1/honeycombs:
+    post:
+      operationId: GetHiveHoneycombs
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: hiveID
+          in: query
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HiveHoneycombsRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/HiveHoneycombsResponse'
+  /service/api/hive/v1/post:
+    post:
+      operationId: CreatePost
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePostRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+  '/service/api/hive/v1/post/{documentID}':
+    get:
+      operationId: GetPost
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/GetPostResponse'
+    delete:
+      operationId: DeletePost
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+    patch:
+      operationId: UpdatePost
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePostRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+  '/service/api/hive/v1/draft/{documentID}':
+    get:
+      operationId: GetDraft
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/GetDraftResponse'
+    patch:
+      operationId: UpdateDraft
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateDraftRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+    delete:
+      operationId: DeleteDraft
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+  '/service/api/hive/v1/post/{documentID}/like':
+    post:
+      operationId: LikePost
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+    delete:
+      operationId: UnlikePost
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+  '/service/api/hive/v1/post/{documentID}/comment':
+    post:
+      operationId: CreateComment
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCommentRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+    get:
+      operationId: GetComments
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/GetCommentsResponse'
+  '/service/api/hive/v1/post/{documentID}/share':
+    post:
+      operationId: SharePost
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+  '/service/api/hive/v1/{hiveID}/posts':
+    get:
+      operationId: GetPosts
+      parameters:
+        - name: hiveID
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: sortOrder
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+            default: desc
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/ListPostsResponse'
+  /service/api/hive/v1/drafts:
+    get:
+      operationId: GetDrafts
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: hiveID
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/ListDraftsResponse'
+  '/service/api/hive/v1/post/{documentID}/report':
+    post:
+      operationId: CreateReport
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportRequest'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+  '/service/api/hive/v1/post/{documentID}/hide':
+    post:
+      operationId: HidePost
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+  /service/api/hive/v1/post/trending:
+    get:
+      operationId: GetTrendingPosts
+      parameters:
+        - name: hiveID
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 3
+            maximum: 100
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ListPostsResponse'
+  '/service/api/hive/v1/post/{documentID}/save':
+    post:
+      operationId: SavePost
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+  '/service/api/hive/v1/post/{documentID}/unsave':
+    delete:
+      operationId: UnsavePost
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: documentID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+  /service/api/hive/v1/post/saved-posts:
+    get:
+      operationId: GetSavedPosts
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Response'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/GetSavedPostsResponse'
+  /service/api/hive/v1/post/og-preview:
+    get:
+      operationId: GetPostOgPreview
+      parameters:
+        - name: documentID
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            text/html:
+              schema:
+                type: string
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Response:
+      type: object
+      required:
+        - status
+        - data
+        - message
+        - error
+      properties:
+        status:
+          type: integer
+        code:
+          type: integer
+        data: {}
+        error:
+          type: boolean
+        message:
+          type: string
+        totalCount:
+          type: integer
+    CreateHiveRequest:
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          default: public
+          enum:
+            - private
+            - public
+        profileImage:
+          x-oapi-codegen-extra-tags:
+            form: image
+          x-go-type: multipart.FileHeader
+          format: binary
+          type: string
+        coverImage:
+          x-oapi-codegen-extra-tags:
+            form: image
+          x-go-type: multipart.FileHeader
+          format: binary
+          type: string
+        mandatoryRulesAccepted:
+          type: boolean
+          default: true
+        optionalRules:
+          type: string
+        rules:
+          type: string
+        autoArchiveAfter:
+          type: integer
+          format: int64
+        autoArchiveDuration:
+          type: string
+          enum:
+            - days
+            - weeks
+            - months
+            - years
+        honeycombs:
+          type: array
+          items:
+            type: string
+          maxItems: 25
+        resources:
+          type: string
+          description: Rich text content as JSON string from Rich Text Editor
+          examples:
+            noImage:
+              summary: No image
+              value: |
+                {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"This is a paragraph without any images."}]}]}
+            oneImage:
+              summary: One image
+              value: |
+                {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"Here is an image:"}]},{"type":"image","attrs":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUA...","alt":"Uploaded image"}}]}
+            twoImages:
+              summary: Two images
+              value: |
+                {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"This is the first image:"}]},{"type":"image","attrs":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUA...","alt":"First image"}},{"type":"paragraph","content":[{"type":"text","text":"This is the second image:"}]},{"type":"image","attrs":{"src":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...","alt":"Second image"}}]}
+      required:
+        - documentId
+        - name
+        - description
+    Hive:
+      type: object
+      properties:
+        documentId:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          default: public
+          enum:
+            - private
+            - public
+        profileImageURL:
+          type: string
+        coverImageURL:
+          type: string
+        gradientBackgroundColors:
+          type: array
+          items:
+            type: string
+          description: Array of gradient background colors extracted from cover image (hex format)
+          example:
+            - '#8B5CF6'
+            - '#06B6D4'
+        mandatoryRulesAccepted:
+          type: boolean
+        optionalRules:
+          type: array
+          items:
+            $ref: '#/components/schemas/HiveOptionalRule'
+        rules:
+          type: string
+        resources:
+          type: object
+          additionalProperties: true
+        totalMembers:
+          type: integer
+          format: int64
+        honeycombs:
+          type: array
+          items:
+            type: string
+        isFollowing:
+          type: boolean
+        isCreator:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        autoArchiveAfter:
+          type: integer
+          format: int64
+        autoArchiveDuration:
+          type: string
+          enum:
+            - ''
+            - days
+            - weeks
+            - months
+            - years
+      required:
+        - documentId
+        - name
+        - profileImageURL
+        - description
+        - status
+        - coverImageURL
+        - gradientBackgroundColors
+        - resources
+        - mandatoryRulesAccepted
+        - optionalRules
+        - rules
+        - totalMembers
+        - isFollowing
+        - honeycombs
+        - isCreator
+        - createdAt
+        - autoArchiveAfter
+        - autoArchiveDuration
+    UpdateHiveRequest:
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          default: public
+          enum:
+            - private
+            - public
+        profileImage:
+          x-oapi-codegen-extra-tags:
+            form: image
+          x-go-type: multipart.FileHeader
+          format: binary
+          type: string
+        coverImage:
+          x-oapi-codegen-extra-tags:
+            form: image
+          x-go-type: multipart.FileHeader
+          format: binary
+          type: string
+        rules:
+          type: string
+        optionalRules:
+          type: string
+        autoArchiveAfter:
+          type: integer
+          format: int64
+        autoArchiveDuration:
+          type: string
+          enum:
+            - days
+            - weeks
+            - months
+            - years
+        resources:
+          type: string
+          description: Rich text content as JSON string from Rich Text Editor
+        honeycombs:
+          type: array
+          items:
+            type: string
+    JoinHiveRequest:
+      type: object
+      properties:
+        hiveId:
+          type: string
+      required:
+        - hiveId
+    HiveShortResp:
+      type: object
+      properties:
+        documentID:
+          type: string
+        name:
+          type: string
+      required:
+        - documentID
+        - name
+    Honeycomb:
+      type: object
+      properties:
+        documentId:
+          type: string
+        name:
+          type: string
+      required:
+        - documentId
+        - name
+    HiveDocId:
+      type: object
+      properties:
+        documentId:
+          type: string
+      required:
+        - documentId
+    CreatePostRequest:
+      type: object
+      required:
+        - postType
+        - title
+        - agreedTC
+      properties:
+        hiveID:
+          type: string
+        postType:
+          $ref: '#/components/schemas/PostType'
+        title:
+          type: string
+        agreedTC:
+          type: boolean
+          description: Whether terms and conditions are agreed to
+          default: false
+        postStatus:
+          $ref: '#/components/schemas/PostStatus'
+          default: draft
+        description:
+          type: string
+          description: JSON string containing rich text content
+        honeyCombs:
+          type: array
+          items:
+            type: string
+          description: Array of honeycomb IDs
+        allowComment:
+          type: boolean
+          description: Whether comments are allowed
+          default: true
+        scheduledAt:
+          type: string
+          format: date-time
+          nullable: true
+    GetPostResponse:
+      type: object
+      required:
+        - documentID
+        - postType
+        - postStatus
+        - hiveID
+        - hiveName
+        - title
+        - description
+        - honeyCombs
+        - allowComment
+        - agreedTC
+        - scheduledAt
+        - author
+        - isFollowing
+        - isCreator
+        - isLiked
+        - isSaved
+      properties:
+        documentID:
+          type: string
+        postType:
+          $ref: '#/components/schemas/PostType'
+        postStatus:
+          $ref: '#/components/schemas/PostStatus'
+        hiveID:
+          type: string
+        hiveName:
+          type: string
+          description: The name of the hive this post belongs to
+        title:
+          type: string
+        description:
+          type: string
+          description: JSON string containing rich text content
+        honeyCombs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Honeycomb'
+        allowComment:
+          type: boolean
+        agreedTC:
+          type: boolean
+        scheduledAt:
+          type: string
+          format: date-time
+        author:
+          $ref: '#/components/schemas/Author'
+        isFollowing:
+          type: boolean
+          description: Whether the current user is following the post author
+        isCreator:
+          type: boolean
+          description: Whether the current user is author of the post or not
+        isLiked:
+          type: boolean
+          description: Whether the current user has liked the post
+        isSaved:
+          type: boolean
+          description: Whether the current user has saved the post
+    GetDraftResponse:
+      type: object
+      required:
+        - documentID
+        - postType
+        - postStatus
+        - title
+        - description
+        - honeyCombs
+        - allowComment
+        - agreedTC
+        - scheduledAt
+      properties:
+        documentID:
+          type: string
+        postType:
+          $ref: '#/components/schemas/PostType'
+        postStatus:
+          $ref: '#/components/schemas/PostStatus'
+        hiveID:
+          type: string
+        hiveName:
+          type: string
+          description: The name of the hive this post belongs to
+        title:
+          type: string
+        description:
+          type: string
+          description: JSON string containing rich text content
+        honeyCombs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Honeycomb'
+        allowComment:
+          type: boolean
+        agreedTC:
+          type: boolean
+        scheduledAt:
+          type: string
+          format: date-time
+    UpdatePostRequest:
+      type: object
+      required:
+        - agreedTC
+      properties:
+        description:
+          type: string
+          description: JSON string containing rich text content
+        agreedTC:
+          type: boolean
+          description: Whether terms and conditions are agreed to
+          default: false
+    UpdateDraftRequest:
+      type: object
+      required:
+        - agreedTC
+      properties:
+        postType:
+          $ref: '#/components/schemas/PostType'
+        hiveID:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+          description: JSON string containing rich text content
+        honeyCombs:
+          type: array
+          items:
+            type: string
+          description: Array of honeycomb IDs
+        allowComment:
+          type: boolean
+          description: Whether comments are allowed
+          default: true
+        agreedTC:
+          type: boolean
+          description: Whether terms and conditions are agreed to
+    ListPostsResponse:
+      type: object
+      required:
+        - documentID
+        - hiveID
+        - title
+        - description
+        - honeyCombs
+        - allowComment
+        - likeCount
+        - commentCount
+        - postedAt
+        - author
+        - isFollowing
+        - isCreator
+        - isLiked
+        - isSaved
+        - shortDescription
+      properties:
+        documentID:
+          type: string
+        hiveID:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+          description: JSON string containing rich text content
+        honeyCombs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Honeycomb'
+        allowComment:
+          type: boolean
+        likeCount:
+          type: integer
+          format: int64
+        commentCount:
+          type: integer
+          format: int64
+        postedAt:
+          type: string
+          format: date-time
+        author:
+          $ref: '#/components/schemas/Author'
+        isFollowing:
+          type: boolean
+          description: Whether the current user is following the post author
+        isCreator:
+          type: boolean
+          description: Whether the currect user is creator or not
+        isLiked:
+          type: boolean
+          description: Whether the current user has liked the post
+        isSaved:
+          type: boolean
+          description: Whether the current user has saved the post
+        shortDescription:
+          type: string
+    ListDraftsResponse:
+      type: object
+      required:
+        - documentID
+        - title
+        - updatedAt
+      properties:
+        documentID:
+          type: string
+        title:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+    HiveOptionalRule:
+      type: object
+      properties:
+        documentId:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        selected:
+          type: boolean
+      required:
+        - documentId
+        - name
+        - description
+        - selected
+    SearchHivesResponse:
+      type: object
+      properties:
+        documentId:
+          type: string
+        name:
+          type: string
+      required:
+        - documentId
+        - name
+    CreateCommentRequest:
+      type: object
+      required:
+        - comment
+      properties:
+        comment:
+          type: string
+          description: The comment text content
+          minLength: 1
+    GetCommentsResponse:
+      type: array
+      items:
+        type: object
+        required:
+          - user_id
+          - comment
+          - created_at
+        properties:
+          user_id:
+            type: string
+          comment:
+            type: string
+          created_at:
+            type: string
+            format: date-time
+          author:
+            $ref: '#/components/schemas/Author'
+    Author:
+      type: object
+      required:
+        - authorID
+      properties:
+        authorID:
+          type: string
+          description: The user ID of the post author
+        firstName:
+          type: string
+          description: First name of the expert
+        lastName:
+          type: string
+          description: Last name of the expert
+        username:
+          type: string
+          description: Username of the expert
+        avatar:
+          type: string
+          description: Avatar URL of the expert
+    ReportRequest:
+      type: object
+      required:
+        - reason
+        - description
+        - agreedTC
+      properties:
+        reason:
+          type: string
+        description:
+          type: string
+          description: JSON string containing rich text content
+        agreedTC:
+          type: boolean
+          default: true
+    GetSavedPostsResponse:
+      type: object
+      required:
+        - documentID
+        - hiveID
+        - hiveName
+        - title
+        - description
+        - honeyCombs
+        - postedAt
+        - author
+      properties:
+        documentID:
+          type: string
+          description: The document ID of the saved post
+        hiveID:
+          type: string
+          description: The document ID of the hive this post belongs to
+        hiveName:
+          type: string
+          description: The name of the hive this post belongs to
+        title:
+          type: string
+          description: The title of the post
+        description:
+          type: string
+          description: JSON string containing rich text content
+        honeyCombs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Honeycomb'
+          description: Array of honeycombs associated with the post
+        postedAt:
+          type: string
+          format: date-time
+          description: When the post was originally posted
+        author:
+          $ref: '#/components/schemas/Author'
+          description: Information about the post author
+    HiveHoneycombsRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+      required:
+        - title
+        - description
+    HiveHoneycombsResponse:
+      type: object
+      properties:
+        honeycombs:
+          type: array
+          items:
+            type: string
+      required:
+        - honeycombs
+    PostStatus:
+      type: string
+      enum:
+        - draft
+        - published
+        - admin_reported
+        - user_reported
+    PostType:
+      type: string
+      enum:
+        - public
+        - private
+        - private_hivemindd

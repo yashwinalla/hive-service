@@ -1,0 +1,20 @@
+Author:
+  type: object
+  required:
+    - authorID
+  properties:
+    authorID:
+      type: string
+      description: The user ID of the post author
+    firstName:
+      type: string
+      description: First name of the expert
+    lastName:
+      type: string
+      description: Last name of the expert
+    username:
+      type: string
+      description: Username of the expert
+    avatar:
+      type: string
+      description: Avatar URL of the expert
